@@ -101,8 +101,10 @@ def recipEstimate (a : Nat) : Nat :=
   let b := (1 <<< 19) / a
   (b + 1) / 2
 
-/-- ASL `RecipSqrtEstimate(a, FALSE)` for `128 ≤ a < 512`: smallest `b ≥ 512` with
-    `a * (b + 1)^2 ≥ 2^28`. -/
+/-- ASL `RecipSqrtEstimate(a, FALSE)` for `128 ≤ a < 512`.
+    Set `u = 2 * a + 1` if `a < 256`, otherwise `u = 4 * (a / 2) + 2`, using natural division.
+    Return `(b + 1) / 2`, where `b` is the least natural number ≥ 512 satisfying
+    `u * (b + 1)^2 ≥ 2^28`. -/
 def recipSqrtEstimate (a : Nat) : Nat :=
   let a := if a < 256 then a * 2 + 1 else (((a >>> 1) <<< 1) + 1) * 2
   let b := (List.range 512).foldr (fun k acc =>
